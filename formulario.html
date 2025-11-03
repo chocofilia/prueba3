@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postulaciones - Gold Experience</title>
+  <style>
+    /* dolor parte 2*/
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #e9f0ff;
+      color: #333;
+    }
+
+    header {
+      background-color: #f3ca4c;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      text-align: center;
+      color: #f3ca4c;
+      margin-top: 40px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .postulacion {
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+
+    .postulacion:last-child {
+      border-bottom: none;
+    }
+
+    .postulacion strong {
+      color: #333;
+    }
+
+    .fecha {
+      color: gray;
+      font-size: 0.9em;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #f3ca4c;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin: 10px 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background-color: #e2bb47;
+    }
+
+    footer {
+      background-color: #f3ca4c;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    .empty {
+      text-align: center;
+      color: gray;
+      font-style: italic;
+      margin-top: 30px;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gold Experience</h1>
+    
+  </header>
+
+  <h2>Listado de postulaciones</h2>
+
+  <div class="container" id="listaPostulaciones">
+    <!-- Aquí se mostrarán las postulaciones-->
+  </div>
+
+  <div class="buttons">
+    <button class="btn" id="borrarTodo">🗑 Borrar todas las postulaciones</button>
+    <a href="index.html" class="btn">⬅ Volver al inicio</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Gold Experience - Agencia de Empleo | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    const lista = document.getElementById('listaPostulaciones');
+    const botonBorrar = document.getElementById('borrarTodo');
+
+    // Cargar postulaciones
+    const postulaciones = JSON.parse(localStorage.getItem('postulaciones') || '[]');
+
+    if (postulaciones.length === 0) {
+      lista.innerHTML = '<p class="empty">No hay postulaciones guardadas aún.</p>';
+    } else {
+      postulaciones.forEach((app) => {
+        const div = document.createElement('div');
+        div.className = 'postulacion';
+        div.innerHTML = `
+          <p><strong>${app.nombre}</strong> (${app.correo})</p>
+          <p><strong>Puesto:</strong> ${app.puesto}</p>
+          <p><strong>Experiencia:</strong> ${app.experiencia || 'No especificada'}</p>
+          <p class="fecha">📅 Enviada el: ${app.fecha}</p>
+        `;
+        lista.appendChild(div);
+      });
+    }
+
+    // Borrar todas las postulaciones
+    botonBorrar.addEventListener('click', () => {
+      const confirmar = confirm('¿Seguro que deseas eliminar todas las postulaciones guardadas?');
+      if (confirmar) {
+        localStorage.removeItem('postulaciones');
+        alert('Todas las postulaciones fueron eliminadas.');
+        location.reload(); // recarga la página para actualizar la vista
+      }
+    });
+  </script>
+
+</body>
+</html>
